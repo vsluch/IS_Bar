@@ -63,7 +63,7 @@
         <PasswordBox x:Name="txtPassword" Grid.Row="2" Grid.Column="1" Margin="25" Height="75" FontSize="30"/>
 
         <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-            <Button x:Name="btnOk" Content="Вход" Width="200" Height="75" Margin="30" IsDefault="True" Click="BtnOk_Click"
+            <Button x:Name="btnLogin" Content="Вход" Width="200" Height="75" Margin="30" IsDefault="True" Click="BtnLogin_Click"
                     FontSize="25" Foreground="Green"/>
             <Button x:Name="btnCancel" Content="Выход" Width="200" Margin="30" IsCancel="True" Click="BtnCansel_Click"
                     FontSize="25" Foreground="Red"/>
