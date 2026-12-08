@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аналитика · ИС «Бар»</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script defer src="/plotly-basic.min.js"></script>
+  <script defer src="/dashboard.js"></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <h1>Аналитика</h1>
+      <div class="top-actions">
+        <span id="connection" class="connection" data-state="poll">Подключение…</span>
+        <button id="dashboard-pdf" class="button secondary" type="button" disabled>Все графики в PDF</button>
+      </div>
+    </header>
+
+    <form id="filters" class="filters">
+      <fieldset id="period-filter" hidden>
+        <legend>Кадровые переводы</legend>
+        <div class="date-fields">
+          <label>С <input id="from-date" type="date"></label>
+          <label>По <input id="to-date" type="date"></label>
+        </div>
+      </fieldset>
+      <label id="product-filter" class="product-filter" hidden>
+        Товар для сравнения поставщиков
+        <select id="product"></select>
+      </label>
+      <div class="filter-actions">
+        <button id="apply" class="button primary" type="submit" hidden>Применить</button>
+        <button id="refresh" class="button secondary" type="button">Обновить</button>
+        <button id="reset" class="button quiet" type="button" hidden>Сбросить</button>
+      </div>
+    </form>
+
+    <div class="status-row">
+      <span id="updated-at">Загрузка данных…</span>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+
+    <section class="metrics" id="metrics" aria-label="Сводные показатели" hidden></section>
+    <p id="unavailable" class="notice" role="status" hidden></p>
+
+    <div id="charts" class="charts">
+      <section class="chart-card" data-chart="transfers" hidden>
+        <header class="card-header">
+          <div><h2>Кадровые переводы</h2><p data-description>Количество переводов по месяцам</p></div>
+          <div class="export-actions"><button type="button" data-export="png">PNG</button><button type="button" data-export="pdf">PDF</button></div>
+        </header>
+        <div class="chart" role="img" aria-label="Линейный график кадровых переводов"></div>
+        <p class="empty" hidden></p>
+      </section>
+
+      <section class="chart-card" data-chart="warehouse" hidden>
+        <header class="card-header">
+          <div><h2>Наличие товаров</h2><p data-description>Доли товарных позиций по остатку</p></div>
+          <div class="export-actions"><button type="button" data-export="png">PNG</button><button type="button" data-export="pdf">PDF</button></div>
+        </header>
+        <div class="chart" role="img" aria-label="Круговая диаграмма наличия товаров"></div>
+        <p class="empty" hidden></p>
+      </section>
+
+      <section class="chart-card" data-chart="suppliers" hidden>
+        <header class="card-header">
+          <div><h2>Цены поставщиков</h2><p data-description>Сравнение оптовых предложений</p></div>
+          <div class="export-actions"><button type="button" data-export="png">PNG</button><button type="button" data-export="pdf">PDF</button></div>
+        </header>
+        <div class="chart" role="img" aria-label="Столбчатая диаграмма цен поставщиков"></div>
+        <p class="empty" hidden></p>
+      </section>
+
+      <section class="chart-card" data-chart="prices" hidden>
+        <header class="card-header">
+          <div><h2>Себестоимость и цена напитков</h2><p data-description>До 12 напитков с наибольшей расчётной ценой</p></div>
+          <div class="export-actions"><button type="button" data-export="png">PNG</button><button type="button" data-export="pdf">PDF</button></div>
+        </header>
+        <div class="chart" role="img" aria-label="Столбчатая диаграмма себестоимости и цены напитков"></div>
+        <p class="empty" hidden></p>
+      </section>
+    </div>
+  </main>
+  <div id="print-sheet" aria-hidden="true"></div>
+</body>
+</html>

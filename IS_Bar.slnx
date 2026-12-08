@@ -1,4 +1,8 @@
 <Solution>
   <Project Path="IS_Bar.References/IS_Bar.References.csproj" />
   <Project Path="IS_Bar/IS_Bar.csproj" />
+  <Project Path="IS_Bar.Documents/IS_Bar.Documents.csproj" />
+  <Project Path="IS_Bar.Settings/IS_Bar.Settings.csproj" />
+  <Project Path="IS_Bar.Help/IS_Bar.Help.csproj" />
+  <Project Path="IS_Bar.Analytics/IS_Bar.Analytics.csproj" />
 </Solution>

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -9,12 +9,37 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\SignInBar.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
     <PackageReference Include="Npgsql" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
 	<ProjectReference Include="..\IS_Bar.References\IS_Bar.References.csproj"
                       ReferenceOutputAssembly="false"
                       OutputItemType="Content"
                       CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\IS_Bar.Documents\IS_Bar.Documents.csproj"
+                      ReferenceOutputAssembly="false"
+                      OutputItemType="Content"
+                      CopyToOutputDirectory="PreserveNewest"
+                      CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="..\IS_Bar.Settings\IS_Bar.Settings.csproj"
+                      ReferenceOutputAssembly="false"
+                      OutputItemType="Content"
+                      CopyToOutputDirectory="PreserveNewest"
+                      CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="..\IS_Bar.Help\IS_Bar.Help.csproj"
+                      ReferenceOutputAssembly="false"
+                      OutputItemType="Content"
+                      CopyToOutputDirectory="PreserveNewest"
+                      CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="..\IS_Bar.Analytics\IS_Bar.Analytics.csproj"
+                      ReferenceOutputAssembly="false"
+                      OutputItemType="Content"
+                      CopyToOutputDirectory="PreserveNewest"
+                      CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

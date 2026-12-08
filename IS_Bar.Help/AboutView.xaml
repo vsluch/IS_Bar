@@ -1,0 +1,22 @@
+<UserControl x:Class="IS_Bar.Help.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Bar.PanelStyle}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="660" HorizontalAlignment="Left">
+                <TextBlock Text="О программе" Style="{StaticResource Bar.SectionTitleStyle}"/>
+                <TextBlock Text="Информационная система «Бар»" FontSize="{DynamicResource UiMenuFontSize}"
+                           FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                <TextBlock x:Name="VersionText" Foreground="{StaticResource Bar.MutedText}" Margin="0,0,0,14"/>
+                <TextBlock Text="Учебный проект по дисциплине «Базы данных». Вариант 33. Разработка фрагмента информационной системы бара."
+                           TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <TextBlock Text="Система ведёт справочники сотрудников, поставщиков и товаров, хранит рецептуры напитков и закусок, рассчитывает цены напитков и формирует отчёты."
+                           TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <TextBlock Text="Доступ к операциям зависит от роли пользователя. В системе работают администратор, менеджер и бухгалтер."
+                           TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <TextBlock Text="Приложение для Windows. Интерфейс WPF, база данных PostgreSQL."
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

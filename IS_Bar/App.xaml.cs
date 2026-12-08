@@ -12,9 +12,15 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        ShowLoginWindow();
+    }
 
+    private void ShowLoginWindow()
+    {
         var login = new LoginWindow();
-        if(login.ShowDialog() != true)
+        MainWindow = login;
+
+        if (login.ShowDialog() != true)
         {
             Shutdown();
             return;
@@ -24,7 +30,14 @@ public partial class App : Application
         MainWindow = mainWindow;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         mainWindow.Show();
+    }
 
+
+    internal void SignOut(MainWindow window)
+    {
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        window.Close();
+        ShowLoginWindow();
     }
 }
 

@@ -1,0 +1,47 @@
+<UserControl x:Class="IS_Bar.Settings.AppearanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Bar.PanelStyle}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="790" HorizontalAlignment="Left">
+                <TextBlock Text="Настройка оформления" Style="{StaticResource Bar.SectionTitleStyle}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,14,0">
+                        <Label Content="_Шрифт" Target="{Binding ElementName=FontBox}"/>
+                        <ComboBox x:Name="FontBox" SelectionChanged="SelectionChanged" Margin="0,0,0,8"/>
+                        <Label Content="_Размер текста" Target="{Binding ElementName=SizeBox}"/>
+                        <ComboBox x:Name="SizeBox" SelectionChanged="SelectionChanged"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <Label Content="_Цвет фона" Target="{Binding ElementName=ThemeBox}"/>
+                        <ComboBox x:Name="ThemeBox" DisplayMemberPath="Title" SelectedValuePath="Id"
+                                  SelectionChanged="SelectionChanged" Margin="0,0,0,8"/>
+                        <Label Content="_Формат дат и чисел" Target="{Binding ElementName=RegionBox}"/>
+                        <ComboBox x:Name="RegionBox" DisplayMemberPath="Title" SelectedValuePath="Id"
+                                  SelectionChanged="SelectionChanged"/>
+                    </StackPanel>
+                </Grid>
+
+                <Border x:Name="Preview" Style="{StaticResource Bar.PanelStyle}" Margin="0,18,0,16" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Предпросмотр" Foreground="{StaticResource Bar.MutedText}"
+                                   FontWeight="SemiBold" Margin="0,0,0,6" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="SampleText" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <WrapPanel>
+                    <Button x:Name="SaveButton" Content="Сохранить" Click="SaveClick"
+                            Style="{StaticResource Bar.PrimaryButtonStyle}" Margin="0,0,8,0"/>
+                    <Button Content="По умолчанию" Click="RestoreClick"/>
+                </WrapPanel>
+                <TextBlock x:Name="StatusText" Margin="0,12,0,4" Style="{StaticResource Bar.StatusStyle}"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

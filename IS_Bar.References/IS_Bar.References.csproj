@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\IS_Bar\Presentation\BarDialog.cs" Link="Presentation\BarDialog.cs" />
     <PackageReference Include="Npgsql" Version="11.0.0" />
   </ItemGroup>
 

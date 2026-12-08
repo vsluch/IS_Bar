@@ -1,0 +1,12 @@
+<UserControl x:Class="IS_Bar.Analytics.AnalyticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="ViewLoaded" Unloaded="ViewUnloaded">
+    <Grid Background="{DynamicResource Bar.Field}">
+        <ContentControl x:Name="WebHost" HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" Visibility="Hidden"/>
+        <TextBlock x:Name="StartupStatus" Text="Открывается аналитика…"
+                   Foreground="{DynamicResource Bar.MutedText}" TextWrapping="Wrap" FontSize="{DynamicResource UiFontSize}"
+                   HorizontalAlignment="Left" VerticalAlignment="Top" Margin="24"/>
+    </Grid>
+</UserControl>
