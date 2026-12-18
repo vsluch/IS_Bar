@@ -14,6 +14,15 @@
     <SolidColorBrush x:Key="Bar.ErrorSurface" Color="#41262C"/>
     <SolidColorBrush x:Key="Bar.ErrorText" Color="#FFC4C6"/>
 
+    <Geometry x:Key="Bar.Icon.Directories">M2,6 H9 L11,8 H22 V20 H2 Z M2,6 V4 H9 L11,6 H19</Geometry>
+    <Geometry x:Key="Bar.Icon.Production">M4,7 H20 M7,4 H17 M3,10 H21 L19,17 Q18,20 15,20 H9 Q6,20 5,17 Z</Geometry>
+    <Geometry x:Key="Bar.Icon.Documents">M5,2 H15 L20,7 V22 H5 Z M15,2 V7 H20 M8,12 H17 M8,16 H17</Geometry>
+    <Geometry x:Key="Bar.Icon.Analytics">M3,3 V21 H22 M7,17 V13 H9 V17 Z M12,17 V9 H14 V17 Z M17,17 V5 H19 V17 Z</Geometry>
+    <Geometry x:Key="Bar.Icon.Settings">M3,6 H21 M3,12 H21 M3,18 H21 M8,3 V9 M16,9 V15 M9,15 V21</Geometry>
+    <Geometry x:Key="Bar.Icon.Help">M22,12 A10,10 0 1 1 2,12 A10,10 0 1 1 22,12 M9,9 A3,3 0 0 1 15,9 C15,11 12,11 12,14 M12,17 H12.1</Geometry>
+    <Geometry x:Key="Bar.Icon.Section">M3,3 H9 V9 H3 Z M15,3 H21 V9 H15 Z M3,15 H9 V21 H3 Z M15,15 H21 V21 H15 Z</Geometry>
+    <Geometry x:Key="Bar.Icon.Exit">M11,3 H3 V21 H11 M8,12 H21 M17,8 L21,12 L17,16</Geometry>
+
     <Style x:Key="Bar.MarkStyle" TargetType="Border">
         <Setter Property="Width" Value="36"/>
         <Setter Property="Height" Value="36"/>
@@ -26,7 +35,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="{StaticResource Bar.Edge}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="MinHeight" Value="40"/>
         <Setter Property="Padding" Value="15,8"/>
@@ -101,7 +110,7 @@
 
     <Style x:Key="Bar.FieldStyle" TargetType="Control">
         <Setter Property="Background" Value="{StaticResource Bar.Field}"/>
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Bar.Edge}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Padding" Value="12,8"/>
@@ -138,7 +147,7 @@
     </Style>
 
     <Style x:Key="Bar.MenuItemStyle" TargetType="MenuItem">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Padding" Value="12,8"/>
@@ -152,12 +161,18 @@
                                 Padding="{TemplateBinding Padding}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"
+                                <Path x:Name="MenuIcon" Data="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.3"
+                                      Stroke="{TemplateBinding Foreground}" StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      IsHitTestVisible="False" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True"
                                                   VerticalAlignment="Center"/>
-                                <Path x:Name="Arrow" Grid.Column="1" Visibility="Collapsed"
+                                <Path x:Name="Arrow" Grid.Column="2" Visibility="Collapsed"
                                       Data="M 0,0 L 4,4 L 0,8" Stroke="{TemplateBinding Foreground}"
                                       StrokeThickness="1.5" StrokeLineJoin="Round"
                                       Margin="12,0,1,0" VerticalAlignment="Center"/>
@@ -178,6 +193,9 @@
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Icon" Value="{x:Null}">
+                            <Setter TargetName="MenuIcon" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
                         <Trigger Property="Role" Value="TopLevelHeader">
                             <Setter TargetName="PART_Popup" Property="Placement" Value="Bottom"/>
                             <Setter TargetName="Flyout" Property="Margin" Value="0,5,4,4"/>

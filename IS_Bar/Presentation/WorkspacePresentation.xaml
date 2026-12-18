@@ -18,7 +18,7 @@
     </Style>
 
     <Style x:Key="Bar.SectionTitleStyle" TargetType="TextBlock">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="FontSize" Value="{DynamicResource UiSectionFontSize}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
@@ -47,11 +47,11 @@
     </Style>
 
     <Style TargetType="TextBox" BasedOn="{StaticResource Bar.FieldStyle}">
-        <Setter Property="CaretBrush" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource Bar.Text}"/>
     </Style>
 
     <Style TargetType="PasswordBox" BasedOn="{StaticResource Bar.FieldStyle}">
-        <Setter Property="CaretBrush" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource Bar.Text}"/>
     </Style>
 
     <Style x:Key="Bar.SqlEditorStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
@@ -77,7 +77,7 @@
     <Style TargetType="Button" BasedOn="{StaticResource Bar.ButtonStyle}"/>
 
     <Style x:Key="Bar.OptionStyle" TargetType="Control">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="Padding" Value="10,7"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -109,7 +109,7 @@
     </Style>
 
     <Style TargetType="ComboBox">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="Background" Value="{StaticResource Bar.Field}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Bar.Edge}"/>
         <Setter Property="MinHeight" Value="40"/>
@@ -182,7 +182,7 @@
 
     <Style TargetType="ListBox">
         <Setter Property="Background" Value="{StaticResource Bar.Field}"/>
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Bar.Edge}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Template">
@@ -229,7 +229,7 @@
     </Style>
 
     <Style TargetType="GroupBox">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="BorderBrush" Value="{StaticResource Bar.Edge}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Template">
@@ -358,7 +358,7 @@
     </Style>
 
     <Style TargetType="DataGrid">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="Background" Value="{StaticResource Bar.Surface}"/>
         <Setter Property="RowBackground" Value="{StaticResource Bar.Surface}"/>
         <Setter Property="AlternatingRowBackground" Value="{StaticResource Bar.Stripe}"/>
@@ -373,7 +373,7 @@
     </Style>
 
     <Style TargetType="DataGridRow">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{StaticResource Bar.Hover}"/>
@@ -386,7 +386,7 @@
 
     <Style TargetType="DataGridCell">
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -421,7 +421,7 @@
     </Style>
 
     <Style TargetType="DataGridColumnHeader">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="Background" Value="{StaticResource Bar.TableHeading}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="MinHeight" Value="37"/>
@@ -567,7 +567,7 @@
     </Style>
 
     <Style x:Key="Bar.CalendarStyle" TargetType="Calendar">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="CalendarItemStyle" Value="{StaticResource Bar.CalendarItemStyle}"/>
         <Setter Property="CalendarDayButtonStyle" Value="{StaticResource Bar.CalendarDayStyle}"/>
         <Setter Property="CalendarButtonStyle" Value="{StaticResource Bar.CalendarPeriodStyle}"/>
@@ -583,8 +583,8 @@
     </Style>
 
     <Style x:Key="Bar.DateTextStyle" TargetType="DatePickerTextBox">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
-        <Setter Property="CaretBrush" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DatePickerTextBox">
@@ -609,7 +609,7 @@
     </Style>
 
     <Style TargetType="DatePicker">
-        <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
         <Setter Property="CalendarStyle" Value="{StaticResource Bar.CalendarStyle}"/>
         <Setter Property="MinHeight" Value="40"/>
         <Setter Property="Template">

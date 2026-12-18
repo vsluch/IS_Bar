@@ -16,6 +16,7 @@ public partial class AppearanceView : UserControl
         InitializeComponent();
         FontBox.ItemsSource = AppearanceProfile.Fonts;
         SizeBox.ItemsSource = AppearanceProfile.FontSizes;
+        TextColorBox.ItemsSource = AppearanceProfile.TextColors;
         ThemeBox.ItemsSource = AppearanceProfile.Themes;
         RegionBox.ItemsSource = AppearanceProfile.Regions;
         SetChoices(AppearanceResources.Current);
@@ -23,13 +24,14 @@ public partial class AppearanceView : UserControl
 
     private AppearanceProfile ReadChoices() => new(
         (string)FontBox.SelectedItem, (int)SizeBox.SelectedItem,
-        (string)ThemeBox.SelectedValue, (string)RegionBox.SelectedValue);
+        (string)ThemeBox.SelectedValue, (string)RegionBox.SelectedValue, (string)TextColorBox.SelectedValue);
 
     private void SetChoices(AppearanceProfile profile)
     {
         loading = true;
         FontBox.SelectedItem = profile.FontFamily;
         SizeBox.SelectedItem = profile.FontSize;
+        TextColorBox.SelectedValue = profile.TextColor;
         ThemeBox.SelectedValue = profile.Theme;
         RegionBox.SelectedValue = profile.Region;
         loading = false;
@@ -52,6 +54,7 @@ public partial class AppearanceView : UserControl
         Preview.Background = AppearanceResources.Background(pending.Theme);
         SampleText.FontFamily = new FontFamily(pending.FontFamily);
         SampleText.FontSize = pending.FontSize;
+        SampleText.Foreground = AppearanceResources.Foreground(pending.TextColor);
         SampleText.Text = $"{DateOnly.FromDateTime(DateTime.Today).ToString("d", culture)} · {1234.56m.ToString("N2", culture)} ₽";
         SaveButton.IsEnabled = pending != AppearanceResources.Current;
     }

@@ -93,7 +93,10 @@ public partial class MainWindow : Window
             }
 
             if (row.ParentId == null)
+            {
+                item.Icon = FindResource(GetMenuIconKey(row.Title));
                 MainMenu.Items.Add(item);
+            }
             else if (itemsById.TryGetValue(row.ParentId.Value, out var parent))
                 parent.Items.Add(item);
         }
@@ -103,6 +106,17 @@ public partial class MainWindow : Window
             : "Для вашей роли нет доступных разделов.";
     }
 
+
+    private static string GetMenuIconKey(string title) => title.Trim().ToLowerInvariant() switch
+    {
+        "справочники" => "Bar.Icon.Directories",
+        "производство" => "Bar.Icon.Production",
+        "документы" => "Bar.Icon.Documents",
+        "аналитика" => "Bar.Icon.Analytics",
+        "разное" => "Bar.Icon.Settings",
+        "справка" => "Bar.Icon.Help",
+        _ => "Bar.Icon.Section"
+    };
 
     private static string? GetModuleTypeName(string dllName) => dllName switch
     {

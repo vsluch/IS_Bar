@@ -4,11 +4,21 @@ using System.Text.Json;
 
 namespace IS_Bar.Settings;
 
-internal sealed record AppearanceProfile(string FontFamily, int FontSize, string Theme, string Region)
+internal sealed record AppearanceProfile(
+    string FontFamily, int FontSize, string Theme, string Region, string TextColor = "default")
 {
     internal static readonly AppearanceProfile Default = new("Segoe UI", 16, "navy", "ru-RU");
     internal static readonly string[] Fonts = ["Segoe UI", "Arial", "Tahoma"];
     internal static readonly int[] FontSizes = [14, 16, 18, 20];
+    internal static readonly TextColorChoice[] TextColors =
+    [
+        new("default", "Светлый", "#EBF1F7"),
+        new("ivory", "Кремовый", "#FFE6BF"),
+        new("ice", "Голубой", "#BFDFFF"),
+        new("sage", "Светло-зелёный", "#BEEBCE"),
+        new("lilac", "Сиреневый", "#E6D0FF"),
+        new("rose", "Розовый", "#FFD5E4")
+    ];
     internal static readonly Choice[] Themes =
     [
         new("navy", "Тёмно-синий"),
@@ -67,7 +77,9 @@ internal sealed record AppearanceProfile(string FontFamily, int FontSize, string
         Fonts.Contains(FontFamily) ? FontFamily : Default.FontFamily,
         FontSizes.Contains(FontSize) ? FontSize : Default.FontSize,
         Themes.Any(theme => theme.Id == Theme) ? Theme : Default.Theme,
-        Regions.Any(region => region.Id == Region) ? Region : Default.Region);
+        Regions.Any(region => region.Id == Region) ? Region : Default.Region,
+        TextColors.Any(color => color.Id == TextColor) ? TextColor : Default.TextColor);
 
     internal sealed record Choice(string Id, string Title);
+    internal sealed record TextColorChoice(string Id, string Title, string Hex);
 }

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
@@ -91,6 +92,12 @@ internal sealed class DashboardBrowser : IDisposable
 
         await webReady.Task.WaitAsync(TimeSpan.FromSeconds(20), token);
         ready = true;
+        if (Application.Current.TryFindResource("Bar.Text") is SolidColorBrush brush)
+        {
+            var color = brush.Color;
+            Send(new { kind = "appearance", textColor = $"#{color.R:X2}{color.G:X2}{color.B:X2}" });
+        }
+
         periodicRefresh.Start();
         RequestRefresh();
         _ = store.ListenAsync(status => Dispatch(() => Send(new { kind = "connection", status })),

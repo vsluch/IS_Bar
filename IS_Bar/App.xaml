@@ -27,7 +27,7 @@
                 <Setter Property="Background" Value="{DynamicResource WindowBackgroundBrush}"/>
                 <Setter Property="FontFamily" Value="{DynamicResource UiFontFamily}"/>
                 <Setter Property="FontSize" Value="{DynamicResource UiFontSize}"/>
-                <Setter Property="Foreground" Value="{StaticResource Bar.Text}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Bar.Text}"/>
                 <Setter Property="UseLayoutRounding" Value="True"/>
                 <Setter Property="Language" Value="{DynamicResource UiLanguage}"/>
             </Style>

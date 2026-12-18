@@ -18,6 +18,7 @@ internal static class AppearanceResources
         var resources = Application.Current.Resources;
         double scale = profile.FontSize / 16.0;
         resources["WindowBackgroundBrush"] = Background(profile.Theme);
+        resources["Bar.Text"] = Foreground(profile.TextColor);
         resources["UiLanguage"] = XmlLanguage.GetLanguage(profile.Region);
         resources["UiFontFamily"] = new FontFamily(profile.FontFamily);
         resources["UiFontSize"] = (double)profile.FontSize;
@@ -38,6 +39,14 @@ internal static class AppearanceResources
             "graphite" => Color.FromRgb(51, 53, 60),
             _ => Color.FromRgb(26, 37, 54)
         });
+        brush.Freeze();
+        return brush;
+    }
+
+    internal static Brush Foreground(string colorId)
+    {
+        var choice = AppearanceProfile.TextColors.First(color => color.Id == colorId);
+        var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(choice.Hex));
         brush.Freeze();
         return brush;
     }

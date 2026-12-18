@@ -13,6 +13,7 @@ public partial class DocumentView : UserControl
     private sealed record Choice(string Label, string Key, int Id = 0);
     private readonly ReportAccess access;
     private ReportDefinition? report;
+    private bool administratorSql;
 
     internal DocumentView(ReportAccess access)
     {
@@ -27,6 +28,14 @@ public partial class DocumentView : UserControl
         {
             TitleText.Text = "SQL-запрос";
             SqlPanel.Visibility = Visibility.Visible;
+            administratorSql = await access.IsAdministratorAsync();
+            if (administratorSql)
+            {
+                SourceBox.Visibility = Visibility.Collapsed;
+                SqlHelp.Text = "Режим администратора. Команды могут изменять данные и структуру БД. Для нескольких SELECT показана последняя таблица результата.";
+                SqlText.Text = "SELECT * FROM public.drinks;";
+                return;
+            }
             SourceBox.ItemsSource = allowed;
             SourceBox.SelectedIndex = 0;
             return;
@@ -87,6 +96,7 @@ public partial class DocumentView : UserControl
     {
         Inputs.IsEnabled = false;
         ExportButton.IsEnabled = false;
+        ExportCsvButton.IsEnabled = false;
         ResultsGrid.ItemsSource = null;
         ResultsGrid.Columns.Clear();
         SetStatus("Выполняется запрос…");
@@ -95,7 +105,16 @@ public partial class DocumentView : UserControl
         {
             var selected = FilterBox.SelectedItem as Choice;
             string sqlInput = SqlText.Text;
-            var table = await access.ReadTableAsync(allowed => BuildQuery(allowed, selected, sqlInput));
+            int affected = -1;
+            DataTable table;
+            if (administratorSql)
+            {
+                var result = await access.ExecuteAdministratorSqlAsync(sqlInput);
+                table = result.Table;
+                affected = result.Affected;
+            }
+            else
+                table = await access.ReadTableAsync(allowed => BuildQuery(allowed, selected, sqlInput));
             foreach (DataColumn column in table.Columns)
             {
                 ResultsGrid.Columns.Add(new DataGridTextColumn
@@ -114,7 +133,10 @@ public partial class DocumentView : UserControl
 
             ResultsGrid.ItemsSource = table.DefaultView;
             ExportButton.IsEnabled = true;
-            SetStatus(table.Rows.Count == 0 ? "Нет строк по выбранным условиям." : $"Строк: {table.Rows.Count:N0}");
+            ExportCsvButton.IsEnabled = true;
+            SetStatus(administratorSql
+                ? $"Команды выполнены. Строк результата: {table.Rows.Count:N0}. Изменено строк: {Math.Max(0, affected):N0}."
+                : table.Rows.Count == 0 ? "Нет строк по выбранным условиям." : $"Строк: {table.Rows.Count:N0}");
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException)
         {
@@ -130,7 +152,7 @@ public partial class DocumentView : UserControl
                 PostgresException { SqlState: PostgresErrorCodes.InsufficientPrivilege } =>
                     "База данных отклонила запрос из-за недостаточных прав (SQLSTATE 42501).",
                 PostgresException error =>
-                    $"Не удалось выполнить запрос к базе данных (SQLSTATE {error.SqlState}).",
+                    $"Ошибка SQL {error.SqlState}: {error.MessageText}",
                 _ => "Не удалось подключиться к базе данных."
             };
             SetStatus(message, error: true);
@@ -170,13 +192,17 @@ public partial class DocumentView : UserControl
         return new ReportQuery(sql, parameters, definition);
     }
 
-    private async void ExportClick(object sender, RoutedEventArgs e)
+    private async void ExportClick(object sender, RoutedEventArgs e) => await ExportAsync(csv: false);
+
+    private async void ExportCsvClick(object sender, RoutedEventArgs e) => await ExportAsync(csv: true);
+
+    private async Task ExportAsync(bool csv)
     {
         var dialog = new SaveFileDialog
         {
             Title = "Сохранить документ",
-            Filter = "Книга Excel (*.xlsx)|*.xlsx",
-            DefaultExt = ".xlsx",
+            Filter = csv ? "Таблица CSV (*.csv)|*.csv" : "Книга Excel (*.xlsx)|*.xlsx",
+            DefaultExt = csv ? ".csv" : ".xlsx",
             AddExtension = true,
             FileName = report?.Title ?? "Результат SQL-запроса"
         };
@@ -194,13 +220,20 @@ public partial class DocumentView : UserControl
             var order = columns.Select(column => column.SortMemberPath).ToArray();
             var rows = ResultsGrid.Items.OfType<DataRowView>()
                 .Select(row => order.Select(column => row[column]).ToArray()).ToArray();
-            await Task.Run(() => WorkbookExport.Write(dialog.FileName, headers, rows));
-            SetStatus($"Сохранено в Excel. Строк: {rows.Length:N0}");
+            string path = dialog.FileName;
+            await Task.Run(() =>
+            {
+                if (csv)
+                    CsvExport.Write(path, headers, rows);
+                else
+                    WorkbookExport.Write(path, headers, rows);
+            });
+            SetStatus($"Сохранено в {(csv ? "CSV" : "Excel")}. Строк: {rows.Length:N0}");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
             System.Diagnostics.Debug.WriteLine(ex);
-            SetStatus("Не удалось сохранить файл. Проверьте папку и закройте книгу, если она открыта.", error: true);
+            SetStatus("Не удалось сохранить файл. Проверьте папку и закройте файл, если он открыт.", error: true);
         }
         finally
         {

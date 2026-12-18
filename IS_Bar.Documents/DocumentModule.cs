@@ -155,6 +155,54 @@ internal sealed class ReportAccess(
         return table;
     }
 
+    internal async Task<bool> IsAdministratorAsync()
+    {
+        await using var connection = new NpgsqlConnection(connectionString);
+        await connection.OpenAsync();
+        await CheckAccessAsync(connection, null);
+        await using var check = new NpgsqlCommand(
+            "SELECT EXISTS (SELECT 1 FROM public.users WHERE id = @id AND login = 'admin')", connection);
+        check.Parameters.AddWithValue("id", userId);
+        return (bool)(await check.ExecuteScalarAsync())!;
+    }
+
+    internal async Task<(DataTable Table, int Affected)> ExecuteAdministratorSqlAsync(string sql)
+    {
+        if (entryPoint != nameof(DocumentModule.CustomQuery) || !await IsAdministratorAsync())
+            throw new InvalidOperationException("Произвольный SQL доступен только администратору.");
+        if (string.IsNullOrWhiteSpace(sql))
+            throw new FormatException("Введите SQL-запрос.");
+
+        // Use a dedicated connection so session settings cannot leak into the pool.
+        var settings = new NpgsqlConnectionStringBuilder(connectionString) { Pooling = false };
+        await using var connection = new NpgsqlConnection(settings.ConnectionString);
+        await connection.OpenAsync();
+        await using var command = new NpgsqlCommand(sql, connection) { CommandTimeout = 120 };
+        await using var reader = await command.ExecuteReaderAsync();
+        var result = new DataTable();
+        do
+        {
+            if (reader.FieldCount == 0)
+                continue;
+            var table = new DataTable();
+            for (int i = 0; i < reader.FieldCount; i++)
+            {
+                string name = reader.GetName(i);
+                string key = "column_" + i;
+                table.Columns.Add(key, typeof(object)).Caption = name;
+            }
+            while (await reader.ReadAsync())
+            {
+                var values = new object[reader.FieldCount];
+                reader.GetValues(values);
+                table.Rows.Add(values);
+            }
+            result = table;
+        } while (await reader.NextResultAsync());
+
+        return (result, reader.RecordsAffected);
+    }
+
     internal static ReportDefinition FindReport(IEnumerable<ReportDefinition> reports, string entryPoint) =>
         reports.SingleOrDefault(report => report.EntryPoint == entryPoint)
         ?? throw new InvalidOperationException("У вашей роли нет доступа к этому источнику.");

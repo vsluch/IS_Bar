@@ -362,6 +362,12 @@ for (const [id, card] of Object.entries(charts)) {
 view?.addEventListener("message", event => {
     const message = event.data;
     switch (message.kind) {
+        case "appearance":
+            if (typeof message.textColor === "string" && /^#[0-9a-f]{6}$/i.test(message.textColor)) {
+                document.documentElement.style.setProperty("--strong", message.textColor);
+                colors.text = message.textColor;
+            }
+            break;
         case "snapshot":
             void applySnapshot(message);
             break;
